@@ -25,7 +25,7 @@ const projects = [
       "Developed an interactive dashboard to track real-time sales metrics, enabling data-driven decisions for the sales team.",
     image: "/image/sales.jpeg",
     imageHint: "powerbi logo",
-    tags: ["SQL", "Tableau", "Power BI", "Looker Data Studio"],
+    tags: ["SQL", "CSV", "Excel Dashboard"],
     link: "#",
   },
   {
@@ -34,7 +34,13 @@ const projects = [
       "Built a process of measuring and analyzing a company's portion of the market to understand its position, identify trends, and make strategic decisions.",
     image: "/image/facing.png",
     imageHint: "analytics dashboard",
-    tags: ["Python", "TensorFlow", "SQL", "Data Visualization"],
+    tags: [
+      "Python",
+      "Power BI",
+      "SQL",
+      "Data Visualization",
+      "Looker Data Studio",
+    ],
     link: "#",
   },
 ];
@@ -56,8 +62,8 @@ export default function ProjectsPage() {
               <Image
                 src={project.image}
                 alt={project.title}
-                width={600}
-                height={400}
+                width={700}
+                height={500}
                 className="object-cover w-full h-48"
                 data-ai-hint={project.imageHint}
               />
