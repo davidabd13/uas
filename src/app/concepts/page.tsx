@@ -63,7 +63,7 @@ export default function ProjectsPage() {
                 src={project.image}
                 alt={project.title}
                 width={700}
-                height={500}
+                height={600}
                 className="object-cover w-full h-48"
                 data-ai-hint={project.imageHint}
               />
