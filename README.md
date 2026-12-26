@@ -1,4 +1,4 @@
-# David Abadi, data analyst
+# David Abadi, business manager and data analyst
 
 Portfolio site, live at [davidabadi.vercel.app](https://davidabadi.vercel.app).
 

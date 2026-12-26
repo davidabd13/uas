@@ -6,13 +6,13 @@ const display = Funnel_Display({ subsets: ["latin"], variable: "--font-display" 
 const body = Funnel_Sans({ subsets: ["latin"], variable: "--font-body" });
 
 const description =
-  "David Abadi is a data analyst in Jakarta who turns store and sales data into dashboards and apps people can act on.";
+  "David Abadi is a business manager and data analyst in Jakarta. Field projects for consumer brands, and the data tools behind them.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://davidabadi.vercel.app"),
-  title: { default: "David Abadi, data analyst", template: "%s | David Abadi" },
+  title: { default: "David Abadi, business manager and data analyst", template: "%s | David Abadi" },
   description,
-  openGraph: { title: "David Abadi, data analyst", description, type: "website" },
+  openGraph: { title: "David Abadi, business manager and data analyst", description, type: "website" },
 };
 
 export const viewport: Viewport = { themeColor: "#0e0c14" };

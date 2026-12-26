@@ -272,3 +272,12 @@ export const reports: Report[] = [
     ],
   },
 ];
+
+/** Earliest role first. Add a `period` or a result here once confirmed. */
+export const roles: { title: string; company: string; detail: string; channels: string[] }[] = [
+  { title: "Area Coordinator", company: "Sinde", detail: "National project", channels: ["General trade"] },
+  { title: "Area Coordinator", company: "Sosro", detail: "National", channels: ["Modern trade"] },
+  { title: "Data Analyst in Charge", company: "Ultrajaya", detail: "Reporting and analysis", channels: ["Data"] },
+  { title: "Project Manager", company: "iNova Pharmaceuticals", detail: "Three sales channels", channels: ["General trade", "Modern trade", "Pharmacy"] },
+  { title: "Business Manager", company: "Blesscom", detail: "Agency lead for the Ultrajaya project", channels: ["Modern trade"] },
+];
