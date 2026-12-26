@@ -15,19 +15,19 @@ const toolkit = [
 export default function HomePage() {
   return (
     <>
-      <div className="hero">
-        <Nav />
-        <HeroDots />
-        <div className="hero-text">
-          <h1 aria-label="David Abadi">
-            {"David Abadi".split("").map((c, i) => (
-              <span key={i} aria-hidden style={{ animationDelay: `${i * 45}ms` }}>{c === " " ? "\u00a0" : c}</span>
-            ))}
-          </h1>
-          <p>Business manager and data analyst in Jakarta. I run field projects for consumer brands, and build the data tools behind them.</p>
-        </div>
-      </div>
+      <Nav />
       <main>
+        <div className="hero">
+          <HeroDots />
+          <div className="hero-text">
+            <h1 aria-label="David Abadi">
+              {"David Abadi".split("").map((c, i) => (
+                <span key={i} aria-hidden style={{ animationDelay: `${i * 45}ms` }}>{c === " " ? "\u00a0" : c}</span>
+              ))}
+            </h1>
+            <p>Business manager and data analyst in Jakarta. I run field projects for consumer brands, and build the data tools behind them.</p>
+          </div>
+        </div>
         <Career />
         <section id="work">
           <h2 className="section-title">The tools I build to run the work</h2>

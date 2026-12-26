@@ -38,27 +38,27 @@ export function ReportTour() {
         )}
       </div>
       <div className="tour-body">
-      <div className="tour-stage">
-        <motion.div className="tour-frame" style={{ rotateX, scale: lift, aspectRatio: `${report.image.width} / ${report.image.height}` }}>
-          <motion.div className="tour-image" initial={false} animate={focus(area)} transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 90, damping: 20 }}>
-            <Image key={report.image.src} {...report.image} alt={report.image.alt} sizes="(min-width: 1000px) 200vw, 240vw" />
-            <motion.i
-              aria-hidden
-              initial={false}
-              animate={{ left: `${area[0]}%`, top: `${area[1]}%`, width: `${area[2]}%`, height: `${area[3]}%`, opacity: step ? 1 : 0 }}
-              transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 90, damping: 20 }}
-            />
+        <div className="tour-stage">
+          <motion.div className="tour-frame" style={{ rotateX, scale: lift, aspectRatio: `${report.image.width} / ${report.image.height}` }}>
+            <motion.div className="tour-image" initial={false} animate={focus(area)} transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 90, damping: 20 }}>
+              <Image key={report.image.src} {...report.image} alt={report.image.alt} sizes="(min-width: 1000px) 200vw, 240vw" />
+              <motion.i
+                aria-hidden
+                initial={false}
+                animate={{ left: `${area[0]}%`, top: `${area[1]}%`, width: `${area[2]}%`, height: `${area[3]}%`, opacity: step ? 1 : 0 }}
+                transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 90, damping: 20 }}
+              />
+            </motion.div>
           </motion.div>
-        </motion.div>
-      </div>
-      <ol className="tour-steps">
-        {report.steps.map((s, i) => (
-          <li key={s.title}>
-            <button type="button" aria-pressed={i === step} onClick={() => setStep(i)}>{s.title}</button>
-          </li>
-        ))}
-      </ol>
-      <p className="tour-text" aria-live="polite">{report.steps[step].body}</p>
+        </div>
+        <ol className="tour-steps">
+          {report.steps.map((s, i) => (
+            <li key={s.title}>
+              <button type="button" aria-pressed={i === step} onClick={() => setStep(i)}>{s.title}</button>
+            </li>
+          ))}
+        </ol>
+        <p className="tour-text" aria-live="polite">{report.steps[step].body}</p>
       </div>
     </section>
   );

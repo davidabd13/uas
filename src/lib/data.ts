@@ -200,6 +200,7 @@ export const projects: Project[] = [
   },
 ];
 
+export const SITE_URL = "https://davidabadi.vercel.app";
 export const email = "davidabadi13@gmail.com";
 export const links = {
   linkedin: "https://www.linkedin.com/in/david-abadi-270803245/",

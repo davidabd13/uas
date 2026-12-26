@@ -5,7 +5,7 @@ import { facing, OUTLETS, sum } from "@/lib/data";
 
 /** 471 dots: enough to look like a crowd, light enough for a phone. */
 const PER_DOT = 5;
-const DOTS = OUTLETS / PER_DOT;
+const DOTS = Math.round(OUTLETS / PER_DOT);
 const COUNT = OUTLETS.toLocaleString("en-US");
 
 const STAGES = [
@@ -73,6 +73,7 @@ function layout(stage: number, w: number, h: number) {
 export function HeroDots() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const stageRef = useRef(0);
+  const playingRef = useRef(true);
   const [stage, setStage] = useState(0);
   const [playing, setPlaying] = useState(true);
 
@@ -84,6 +85,8 @@ export function HeroDots() {
 
   // Loops through the stages until someone pauses it or picks a stage.
   useEffect(() => {
+    playingRef.current = playing;
+    canvasRef.current?.dispatchEvent(new Event("stage"));
     if (!playing) return;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
       go(2);
@@ -110,13 +113,15 @@ export function HeroDots() {
       ctx.clearRect(0, 0, w, h);
       ctx.fillStyle = light;
       const radius = w < 600 ? 2 : 3;
-      let moving = !reduced;
+      // Paused dots settle and stay still; only the pointer can move them.
+      const alive = !reduced && playingRef.current;
+      let moving = alive;
       ctx.beginPath();
       dots.forEach((d, i) => {
         const t = target.points[i];
         // Scattered dots wander; ordered ones ride a wave that crosses the chart.
-        const drift = current === 0 && !reduced ? 14 : 0;
-        const wave = current !== 0 && !reduced ? Math.sin(time / 650 - t.x / 95) * 5 : 0;
+        const drift = current === 0 && alive ? 14 : 0;
+        const wave = current !== 0 && alive ? Math.sin(time / 650 - t.x / 95) * 5 : 0;
         const tx = t.x + Math.sin(time / 1400 + i) * drift;
         const ty = t.y + Math.cos(time / 1700 + i * 2) * drift + wave;
         if (reduced) {
