@@ -1,40 +1,28 @@
-David Abadi's Portfolio: Data Analyst & Narrative Architect 📊
+# David Abadi, data analyst
 
-Welcome to the official portfolio of David Abadi, a dedicated Data Analyst and Narrative Architect. This website showcases his expertise in transforming complex data into clear, actionable insights and compelling stories.
+Portfolio site, live at [davidabadi.vercel.app](https://davidabadi.vercel.app).
 
-🌟 Purpose
-This portfolio serves as a platform to:
+Three case studies rebuilt from real dashboards as interactive charts:
 
-Highlight David's proficiency in various data analysis techniques and tools.
+| Case study | Original tool |
+| --- | --- |
+| Milk facing share across 605 outlets | Power BI |
+| Loacker and Ritter Sport promo sell-out | Excel |
+| Customer ranking for an online retailer | Power BI |
 
-Demonstrate his unique ability to build compelling narratives from raw data.
+## Run it
 
-Provide potential clients and collaborators with an overview of his work and capabilities.
+```bash
+npm install
+npm run dev
+```
 
-Facilitate easy communication for inquiries and project discussions.
+Then open http://localhost:9002.
 
-🛠️ Core Competencies & Technologies
-David's expertise spans several key areas of data analysis and visualization:
+## Edit it
 
-Data Visualization: Creating impactful and easy-to-understand visual representations of data.
+- Copy, figures and links: `src/lib/data.ts`. Percentages are calculated from the figures there.
+- Original dashboard images: `public/image`
+- Styles: `src/app/globals.css`
 
-Tools: Tableau, Power BI
-
-SQL & Databases: Efficiently querying, managing, and extracting valuable information from databases.
-
-Tool: SQL
-
-Statistical Analysis: Performing in-depth statistical analysis to uncover trends, patterns, and insights.
-
-Tools: Python (Pandas, Scikit-learn)
-
-✨ Key Features of the Portfolio
-The website is designed to provide a comprehensive view of David's professional work:
-
-Case Studies: Explore detailed examples of how David has leveraged data to solve real-world problems and drive decisions.
-
-Core Competencies Overview: A dedicated section detailing his skills in data visualization, SQL, and statistical analysis.
-
-Contact Information: Easy access to contact David for collaborations, project inquiries, or further discussions.
-
-Feel free to explore the website to learn more about David's work and how he can help you make data-driven decisions.
+Built with Next.js and Motion, deployed on Vercel from `main`.
