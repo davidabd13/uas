@@ -205,3 +205,28 @@ export const links = {
   linkedin: "https://www.linkedin.com/in/david-abadi-270803245/",
   github: "https://github.com/davidabd13",
 };
+
+/**
+ * Power BI reports shown as a guided tour on the home page. Add another entry
+ * (for example OOS or price monitoring) and tabs appear automatically.
+ * `area` is [left, top, width, height] in percent of the image.
+ */
+export type Report = {
+  name: string;
+  image: Project["image"];
+  steps: { title: string; body: string; area: [number, number, number, number] }[];
+};
+
+export const reports: Report[] = [
+  {
+    name: "Facing share",
+    image: projects.find((p) => p.slug === "facing-share")!.image,
+    steps: [
+      { title: "The whole report", body: "One page answers two questions: who owns the shelf today, and who is gaining or losing it.", area: [0, 0, 100, 100] },
+      { title: "Narrow it down", body: "Eight filters go from month and channel down to a single outlet or display type. Every chart follows.", area: [0, 11, 12.2, 82] },
+      { title: "See who owns the shelf", body: "Each brand's share of facings, with low fat and regular milk kept apart.", area: [12.2, 11, 43, 48.5] },
+      { title: "See who is moving", body: "Three months side by side. Cimory's drop from 17 to 12 stands out straight away.", area: [56, 11, 43.8, 48.5] },
+      { title: "Check the numbers", body: "The tables below carry the exact figures, ready for a meeting or a follow-up.", area: [12.2, 60.5, 87.5, 38] },
+    ],
+  },
+];

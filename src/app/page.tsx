@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { HeroDots } from "@/components/hero-dots";
 import { Chapters, ScrollText } from "@/components/motion-bits";
+import { ReportTour } from "@/components/report-tour";
 import { Contact, Nav } from "@/components/site";
 
 const toolkit = [
@@ -29,6 +30,7 @@ export default function HomePage() {
           <h2 className="section-title">Two apps and two dashboards you can try right here</h2>
           <Chapters />
         </section>
+        <ReportTour />
         <section id="about" className="about">
           <Image src="/image/david.png" width={387} height={297} alt="David Abadi" />
           <ScrollText text="I look for the story hidden inside messy data, then tell it clearly enough that someone can make a decision. Most of my work starts with a simple question from a sales or marketing team and ends with a tool they can explore on their own." />

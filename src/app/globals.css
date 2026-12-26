@@ -71,6 +71,8 @@ img { display: block; max-width: 100%; height: auto; }
 .hero-text p { max-width: 26rem; font-size: clamp(1.0625rem, 1.3vw, 1.2rem); }
 @media (min-width: 1000px) { .hero-text { grid-template-columns: auto 1fr; } .hero-text p { justify-self: end; padding-bottom: .8rem; } }
 
+.play { min-height: 44px; font-size: .9375rem; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
+
 /* Work */
 .section-title { padding: clamp(5rem, 11vw, 9rem) var(--gutter) clamp(2rem, 5vw, 4rem); max-width: 58rem; font-size: clamp(2.1rem, 5vw, 4.25rem); }
 .chapters { display: grid; gap: 1.25rem; padding: 0 clamp(.5rem, 1.6vw, 1.5rem); }
@@ -144,6 +146,22 @@ img { display: block; max-width: 100%; height: auto; }
 .slider input::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; margin-top: -8px; border-radius: 50%; background: var(--text); box-shadow: 0 0 0 4px var(--bg); transition: transform .2s; }
 .slider input::-moz-range-thumb { width: 22px; height: 22px; border: 0; border-radius: 50%; background: var(--text); }
 .slider input:active::-webkit-slider-thumb { transform: scale(1.2); }
+
+/* Power BI tour */
+.tour { padding: clamp(6rem, 12vw, 10rem) var(--gutter) 0; }
+.tour-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem; }
+.tour h2 { font-size: clamp(2.1rem, 5vw, 4.25rem); }
+.tour-head p { color: var(--muted); max-width: 22rem; }
+.tour-stage { perspective: 1400px; margin: clamp(1.5rem, 4vw, 3rem) 0 1.25rem; }
+.tour-frame { overflow: hidden; border-radius: clamp(12px, 1.6vw, 22px); background: #fff; box-shadow: 0 0 0 1px var(--line), 0 40px 140px -30px rgb(var(--glow) / .55); }
+.tour-image { position: relative; transform-origin: 0 0; }
+.tour-image img { width: 100%; }
+.tour-image i { position: absolute; border-radius: 8px; box-shadow: 0 0 0 200vmax rgb(14 12 20 / .5); outline: 2px solid var(--pink); }
+.tour-steps { position: relative; list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; }
+.tour-steps button { min-height: 44px; padding: 0 1.1rem; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); font-weight: 500; transition: background .25s, color .25s, border-color .25s; }
+.tour-steps button:hover { border-color: rgb(var(--glow)); }
+.tour-steps button[aria-pressed="true"] { background: var(--text); color: var(--ink); border-color: var(--text); }
+.tour-text { margin-top: 1rem; max-width: 40rem; min-height: 3.2em; font-size: 1.125rem; }
 
 /* About */
 .about { display: grid; gap: clamp(2rem, 5vw, 4rem); padding: clamp(6rem, 12vw, 10rem) var(--gutter); }

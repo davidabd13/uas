@@ -9,6 +9,9 @@ const STAGES = [
   { label: "Explained", caption: "The dots regrouped by brand, in proportion to milk facings in November." },
 ];
 
+/** How long each stage stays on screen before the loop moves on. */
+const HOLD = [2200, 2600, 5200];
+
 type Point = { x: number; y: number };
 
 const brands = [...facing].sort((a, b) => b.values[2] - a.values[2]);
@@ -66,14 +69,25 @@ export function HeroDots() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const stageRef = useRef(0);
   const [stage, setStage] = useState(0);
-  const timers = useRef<number[]>([]);
+  const [playing, setPlaying] = useState(true);
 
   const go = (next: number) => {
-    timers.current.forEach(clearTimeout);
     stageRef.current = next;
     setStage(next);
     canvasRef.current?.dispatchEvent(new Event("stage"));
   };
+
+  // Loops through the stages until someone pauses it or picks a stage.
+  useEffect(() => {
+    if (!playing) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      go(2);
+      setPlaying(false);
+      return;
+    }
+    const timer = setTimeout(() => go((stage + 1) % STAGES.length), HOLD[stage]);
+    return () => clearTimeout(timer);
+  }, [playing, stage]);
 
   useEffect(() => {
     const canvas = canvasRef.current!;
@@ -91,13 +105,15 @@ export function HeroDots() {
       ctx.clearRect(0, 0, w, h);
       ctx.fillStyle = light;
       const radius = w < 600 ? 2 : 3;
-      let moving = current === 0;
+      let moving = !reduced;
       ctx.beginPath();
       dots.forEach((d, i) => {
         const t = target.points[i];
-        const drift = current === 0 && !reduced ? 8 : 0;
+        // Scattered dots wander; ordered ones ride a wave that crosses the chart.
+        const drift = current === 0 && !reduced ? 14 : 0;
+        const wave = current !== 0 && !reduced ? Math.sin(time / 650 - t.x / 95) * 5 : 0;
         const tx = t.x + Math.sin(time / 1400 + i) * drift;
-        const ty = t.y + Math.cos(time / 1700 + i * 2) * drift;
+        const ty = t.y + Math.cos(time / 1700 + i * 2) * drift + wave;
         if (reduced) {
           d.x = tx;
           d.y = ty;
@@ -179,18 +195,7 @@ export function HeroDots() {
     canvas.addEventListener("pointermove", onMove);
     canvas.addEventListener("pointerleave", onLeave);
 
-    // Plays through once, then rests on the finished chart.
-    const auto = (next: number) => {
-      stageRef.current = next;
-      setStage(next);
-      onStage();
-    };
-    timers.current = reduced
-      ? [window.setTimeout(() => auto(2), 0)]
-      : [window.setTimeout(() => auto(1), 1800), window.setTimeout(() => auto(2), 4400)];
-
     return () => {
-      timers.current.forEach(clearTimeout);
       cancelAnimationFrame(frame);
       sizes.disconnect();
       views.disconnect();
@@ -208,11 +213,12 @@ export function HeroDots() {
       <div className="dots-bar">
         <div className="toggle on-color" role="group" aria-label="Data stage">
           {STAGES.map((s, i) => (
-            <button key={s.label} type="button" aria-pressed={stage === i} onClick={() => go(i)}>
+            <button key={s.label} type="button" aria-pressed={stage === i} onClick={() => { setPlaying(false); go(i); }}>
               {s.label}
             </button>
           ))}
         </div>
+        <button type="button" className="play" onClick={() => setPlaying(!playing)}>{playing ? "Pause" : "Play"}</button>
         <p>{STAGES[stage].caption}</p>
       </div>
     </div>
