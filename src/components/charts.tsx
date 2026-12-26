@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { motion, useInView } from "motion/react";
-import { customers, facing, millions, MONTHS, pct, stores, sum, type Slug } from "@/lib/data";
+import { facing, kpi, millions, MONTHS, pct, reorderRules, SALES_DAYS, stores, sum, type Slug } from "@/lib/data";
 
 const spring = { type: "spring", stiffness: 170, damping: 26 } as const;
 
@@ -58,7 +58,7 @@ function FacingChart() {
           <motion.li key={r.brand} layout="position" transition={spring} onPointerEnter={() => setActive(r.brand)} data-dim={!!active && active !== r.brand}>
             <span className="bar-label">{r.brand}</span>
             <span className="track">
-              <motion.span className="bar blue" initial={{ width: 0 }} animate={{ width: shown ? `${(r.values[month] / 19) * 100}%` : 0 }} transition={spring} />
+              <motion.span className="bar light" initial={{ width: 0 }} animate={{ width: shown ? `${(r.values[month] / 19) * 100}%` : 0 }} transition={spring} />
             </span>
             <span className="bar-value">{r.values[month]}</span>
           </motion.li>
@@ -115,41 +115,111 @@ function SalesChart() {
   );
 }
 
-function CustomerChart() {
-  const { ref, shown } = useGrow();
-  const [top, setTop] = useState(2);
-  const total = sum(customers.map((c) => c.sales));
-  const part = sum(customers.slice(0, top).map((c) => c.sales));
+function Slider({ label, value, display, ...range }: {
+  label: string; value: number; display: string; min: number; max: number; step?: number; onChange: (v: number) => void;
+}) {
+  const { onChange, ...rest } = range;
   return (
-    <div className="chart" ref={ref}>
+    <label className="slider">
+      <span>{label}</span>
+      <span className="slider-value" aria-hidden>{display}</span>
+      <input
+        type="range" aria-label={label} aria-valuetext={display} value={value} {...rest}
+        style={{ "--fill": `${((value - rest.min) / (rest.max - rest.min)) * 100}%` } as React.CSSProperties}
+        onChange={(e) => onChange(+e.target.value)}
+      />
+    </label>
+  );
+}
+
+const SCALE_DAYS = 45;
+
+function StockCalculator() {
+  const [route, setRoute] = useState(0);
+  const [stock, setStock] = useState(120);
+  const [sold, setSold] = useState(90);
+  const [low, high] = reorderRules[route].range;
+  const perDay = sold / SALES_DAYS;
+  // Same edge cases as the app: no stock means 0 days, no sales means it never runs out.
+  const days = stock === 0 ? 0 : perDay === 0 ? Infinity : Math.round((stock / perDay) * 10) / 10;
+  const status = days < low ? 0 : days <= high ? 1 : 2;
+  const result = [
+    { name: "Push an order", tone: "good", text: "Stock is running low for this route." },
+    { name: "Carry on", tone: "warn", text: "Stock and sales are in balance." },
+    { name: "Hold orders", tone: "bad", text: "There is more stock than the store can sell soon." },
+  ][status];
+  return (
+    <div className="chart">
       <div className="chart-head">
-        <h3>Sales by customer ID</h3>
-        <label className="slider">
-          <span>Top {top}</span>
-          <input type="range" min={1} max={customers.length} value={top} onChange={(e) => setTop(+e.target.value)} />
-        </label>
+        <h3>Reorder calculator</h3>
+        <Toggle label="Supply route" options={reorderRules.map((r) => r.label)} value={route} onChange={setRoute} />
       </div>
-      <ul className="bars">
-        {customers.map((c, i) => (
-          <li key={c.id} data-dim={i >= top}>
-            <span className="bar-label">{c.id}</span>
-            <span className="track">
-              <motion.span className="bar red" initial={{ width: 0 }} animate={{ width: shown ? `${(c.sales / customers[0].sales) * 100}%` : 0 }} transition={{ ...spring, delay: i * 0.04 }} />
-            </span>
-            <span className="bar-value">${Math.round(c.sales / 1000)}K</span>
+      <div className="result" aria-live="polite">
+        <strong>{days === Infinity ? "No sales" : `${days} days`}</strong>
+        <span className="status" data-tone={result.tone}>{result.name}</span>
+      </div>
+      <div className="gauge" aria-hidden>
+        <motion.i className="good" animate={{ width: `${(low / SCALE_DAYS) * 100}%` }} transition={spring} />
+        <motion.i className="warn" animate={{ width: `${((high - low) / SCALE_DAYS) * 100}%` }} transition={spring} />
+        <i className="bad" />
+        <motion.b initial={false} animate={{ left: `${Math.min(days / SCALE_DAYS, 1) * 100}%` }} transition={spring} />
+      </div>
+      <p className="readout">{result.text} Safe range: {low} to {high} days.</p>
+      <Slider label="Stock on hand" display={`${stock} pcs`} value={stock} min={0} max={400} step={5} onChange={setStock} />
+      <Slider label={`Sold in the last ${SALES_DAYS} days`} display={`${sold} pcs`} value={sold} min={0} max={240} step={6} onChange={setSold} />
+    </div>
+  );
+}
+
+const PROMO_TASKS = 40;
+
+function KpiCalculator() {
+  const [late, setLate] = useState(4);
+  const [absent, setAbsent] = useState(1);
+  const [missed, setMissed] = useState(1);
+  const [photos, setPhotos] = useState(90);
+  const parts = [
+    { name: "Punctuality", weight: kpi.late.weight, score: Math.max(0, kpi.late.weight - kpi.late.penalty * Math.max(0, late - kpi.late.free)) },
+    { name: "Attendance", weight: kpi.absence.weight, score: Math.max(0, kpi.absence.weight - kpi.absence.penalty * absent) },
+    { name: "Promos", weight: kpi.promo.weight, score: missed > kpi.promo.tolerance ? 0 : kpi.promo.weight },
+    { name: "Display photos", weight: kpi.photos.weight, score: photos >= kpi.photos.fullFrom ? kpi.photos.weight : (kpi.photos.weight * photos) / 100 },
+    { name: "Price and expiry checks", weight: kpi.other.weight, score: kpi.other.weight },
+  ];
+  const total = sum(parts.map((p) => p.score));
+  const band = kpi.bands.findIndex((b) => total >= b.min);
+  return (
+    <div className="chart">
+      <div className="chart-head"><h3>Score calculator</h3></div>
+      <div className="result" aria-live="polite">
+        <strong>{total.toFixed(1)}</strong>
+        <span className="status" data-tone={["good", "good", "warn", "bad"][band]}>{kpi.bands[band].name}</span>
+      </div>
+      <ul className="parts">
+        {parts.map((p) => (
+          <li key={p.name} style={{ flexGrow: p.weight }} title={`${p.name}: ${p.score} of ${p.weight}`}>
+            <motion.i initial={false} animate={{ width: `${(p.score / p.weight) * 100}%` }} transition={spring} />
+            <span className="sr-only">{p.name}: {p.score} of {p.weight}</span>
           </li>
         ))}
       </ul>
-      <p className="readout"><strong>{pct(part, total)}</strong> of these nine customers&rsquo; sales come from the top {top === 1 ? "one" : top}.</p>
-      <DataTable head={["Customer", "Sales ($)"]} rows={customers.map((c) => [c.id, c.sales.toLocaleString("en-US", { minimumFractionDigits: 2 })])} />
+      <p className="readout">
+        {missed > kpi.promo.tolerance
+          ? "More than two missed promos: the promo score drops to zero."
+          : `${(100 - total).toFixed(1)} points lost. Each block is one part of the score.`}
+      </p>
+      <Slider label="Late arrivals" display={`${late}`} value={late} min={0} max={9} onChange={setLate} />
+      <Slider label="Unexplained absences" display={`${absent}`} value={absent} min={0} max={5} onChange={setAbsent} />
+      <Slider label="Promos missed" display={`${missed} of ${PROMO_TASKS}`} value={missed} min={0} max={6} onChange={setMissed} />
+      <Slider label="Display photos sent" display={`${photos}%`} value={photos} min={50} max={100} onChange={setPhotos} />
     </div>
   );
 }
 
 const charts: Record<Slug, () => React.JSX.Element> = {
+  "stock-app": StockCalculator,
+  "kpi-app": KpiCalculator,
   "facing-share": FacingChart,
   "sell-out": SalesChart,
-  "customer-ranking": CustomerChart,
 };
 
 export function ProjectChart({ slug }: { slug: Slug }) {

@@ -1,4 +1,4 @@
-// Every figure here is transcribed from the original dashboards in /public/image.
+// Facing and store figures are transcribed from the original dashboards in /public/image.
 // Percentages used in copy are derived below, never typed by hand.
 
 export const OUTLETS = 605;
@@ -29,18 +29,6 @@ export const stores = [
   { store: "Samarinda", loacker: 13527200, ritter: 1862000 },
 ];
 
-export const customers = [
-  { id: "14646", sales: 279489.02 },
-  { id: "18102", sales: 256438.49 },
-  { id: "17450", sales: 187482.17 },
-  { id: "14911", sales: 132572.62 },
-  { id: "12415", sales: 123725.45 },
-  { id: "14156", sales: 113384.14 },
-  { id: "17511", sales: 88125.38 },
-  { id: "16684", sales: 65892.08 },
-  { id: "13694", sales: 62653.1 },
-];
-
 export const sum = (values: number[]) => values.reduce((a, b) => a + b, 0);
 export const pct = (part: number, whole: number) =>
   `${Math.round((part / whole) * 100)}%`;
@@ -49,12 +37,33 @@ export const millions = (n: number) => `Rp${(n / 1e6).toFixed(1)}M`;
 const bintaro = stores[1];
 const ritterTotal = sum(stores.map((s) => s.ritter));
 const loackerTotal = sum(stores.map((s) => s.loacker));
-const customerTotal = sum(customers.map((c) => c.sales));
 const cimory = facing[3].values;
 const otherRitter = ritterTotal - bintaro.ritter;
 const otherSales = ritterTotal + loackerTotal - bintaro.ritter - bintaro.loacker;
 
-export type Slug = "facing-share" | "sell-out" | "customer-ranking";
+/** Reorder rules from the stock app: days of stock [push below, manage above]. */
+export const reorderRules = [
+  { label: "Direct to store", range: [14, 20] },
+  { label: "Via warehouse", range: [20, 30] },
+] as const;
+export const SALES_DAYS = 12;
+
+/** Scoring rules from the KPI app. Weights add up to 100. */
+export const kpi = {
+  late: { weight: 15, free: 3, penalty: 3 },
+  absence: { weight: 10, penalty: 2.5 },
+  promo: { weight: 20, tolerance: 2 },
+  photos: { weight: 20, fullFrom: 95 },
+  other: { weight: 35 },
+  bands: [
+    { min: 90, name: "Excellent" },
+    { min: 80, name: "Good" },
+    { min: 70, name: "Fair" },
+    { min: 0, name: "Needs coaching" },
+  ],
+};
+
+export type Slug = "stock-app" | "kpi-app" | "facing-share" | "sell-out";
 
 export type Project = {
   slug: Slug;
@@ -64,13 +73,73 @@ export type Project = {
   tools: string[];
   scope: string;
   question: string;
+  findingsTitle: string;
   findings: { title: string; body: string }[];
+  originalTitle: string;
   dashboard: string;
   note: string;
   image: { src: string; width: number; height: number; alt: string };
 };
 
 export const projects: Project[] = [
+  {
+    slug: "stock-app",
+    name: "Stock and reorder app",
+    headline: "Know what to reorder before the shelf is empty",
+    summary: "A web app that turns daily stock counts into a clear call for every product in every store: push an order, carry on, or hold back.",
+    tools: ["Python", "Streamlit", "Supabase", "Pandas", "Plotly"],
+    scope: "Daily stock counts and deliveries, by store and product",
+    question: "How many days will this stock last, and what should we do about it?",
+    findingsTitle: "How it works",
+    findings: [
+      {
+        title: "It finds sales nobody reported",
+        body: "Stores share stock counts, not sales. The app takes the last count, adds deliveries and subtracts today's count. What is missing was sold.",
+      },
+      {
+        title: "Lost boxes don't count as sales",
+        body: "When stock rises with no delivery, a misplaced box has probably turned up. The app reverses the false sale it caused, up to seven days back.",
+      },
+      {
+        title: "Each supply route has its own limits",
+        body: "Stores supplied through a warehouse are fine with 20 to 30 days of stock. Stores that receive orders directly should hold 14 to 20.",
+      },
+    ],
+    originalTitle: "The app itself",
+    dashboard:
+      "The team uploads counts and deliveries, filters by account or store, and exports the result to Excel or a ready-made PowerPoint deck. Login roles keep uploads in the hands of admins.",
+    note: "The calculator uses the same formula and limits as the app.",
+    image: { src: "/image/stock-app.webp", width: 2360, height: 2160, alt: "Stock app dashboard with stock totals, sales by account, reorder status and a daily trend, filled with sample data" },
+  },
+  {
+    slug: "kpi-app",
+    name: "Field team KPI app",
+    headline: "One monthly score that field teams can check",
+    summary: "Merchandisers and promoters are judged on attendance, promos, displays and more. This app turns those monthly files into one score, and shows exactly where each point went.",
+    tools: ["Python", "Streamlit", "Supabase", "Pandas"],
+    scope: "Monthly attendance, visit, promo and display reports",
+    question: "How do you score a field team fairly, and explain every point?",
+    findingsTitle: "How it works",
+    findings: [
+      {
+        title: "A missing file is not a zero",
+        body: "If a report was never uploaded, that part is left out and its weight is shared among the rest. Nobody loses points for someone else's paperwork.",
+      },
+      {
+        title: "Team leaders can challenge a score",
+        body: "They pick the finding, give a reason and submit it. Once an admin approves, the score is recalculated with the correction on record.",
+      },
+      {
+        title: "Small slips are tolerated",
+        body: "The first three late arrivals cost nothing. Missing more than two promos wipes out the whole promo score and flags a warning letter.",
+      },
+    ],
+    originalTitle: "The app itself",
+    dashboard:
+      "Leaders see only their own team, while admins see everyone. The month ends with an Excel report and a PowerPoint review filled in from a template.",
+    note: "The calculator uses the app's own weights and penalties. It assumes 40 promo tasks, and full marks for price checks and expiry checks.",
+    image: { src: "/image/kpi-app.webp", width: 2360, height: 1800, alt: "KPI app dashboard with average score, category distribution and a ranking table, filled with sample data" },
+  },
   {
     slug: "facing-share",
     name: "Milk facing share",
@@ -79,6 +148,7 @@ export const projects: Project[] = [
     tools: ["Power BI", "SQL", "Python", "Looker Data Studio"],
     scope: `${OUTLETS} outlets, September to November 2025`,
     question: "Which milk brands are winning the shelf, and who is losing it?",
+    findingsTitle: "What the data shows",
     findings: [
       {
         title: "Bear Brand leads and still grew",
@@ -93,6 +163,7 @@ export const projects: Project[] = [
         body: "Binggrae fell from 4 facings to 1 and Grandairy from 4 to 2. At that size, one lost slot is a visible gap on the shelf.",
       },
     ],
+    originalTitle: "The original dashboard",
     dashboard:
       "The Power BI report pairs a snapshot of facing share with its movement by month. Eight slicers, from channel and area down to a single outlet, let a team trace a change to the shelf where it happened.",
     note: "The chart covers the nine brands visible in the dashboard capture. The full report lists more.",
@@ -106,6 +177,7 @@ export const projects: Project[] = [
     tools: ["Excel", "SQL"],
     scope: "10 Farmers stores, weekend promo in March",
     question: "Where did the promo work, and did it work for both brands?",
+    findingsTitle: "What the data shows",
     findings: [
       {
         title: "Bintaro Exchange is the exception",
@@ -120,37 +192,11 @@ export const projects: Project[] = [
         body: "In the best-seller view, the top two Loacker products sold 192 and 89 pieces. No other Loacker product passed 31.",
       },
     ],
+    originalTitle: "The original dashboard",
     dashboard:
       "The Excel dashboard puts sales value, pieces sold and best sellers on one screen. Slicers for week, account, date and store let the team compare any two stores without opening another file.",
     note: "The chart covers the ten Farmers stores visible in the dashboard capture. The event ran in other accounts too.",
     image: { src: "/image/sell-out.jpeg", width: 1471, height: 549, alt: "Excel dashboard comparing Loacker and Ritter Sport sales by store, with best sellers and slicers" },
-  },
-  {
-    slug: "customer-ranking",
-    name: "Customer ranking",
-    headline: `Two customers bring in ${pct(customers[0].sales + customers[1].sales, customerTotal)} of the top nine's sales`,
-    summary: "An online retailer's year of orders, ranked by who buys and how much. It shows how quickly revenue concentrates, and how exposed a business is when one buyer leaves.",
-    tools: ["Power BI", "Python", "Pandas"],
-    scope: "Online retail orders, December 2010 to December 2011",
-    question: "How much of the business depends on a handful of customers?",
-    findings: [
-      {
-        title: "The drop-off is steep",
-        body: `Customer 14646 spent $279K. Customer 13694, eight places lower, spent $63K, or ${pct(customers[8].sales, customers[0].sales)} as much.`,
-      },
-      {
-        title: "The top two sit close together",
-        body: "Only $23K separates 14646 from 18102. After them, third place is a further $69K down.",
-      },
-      {
-        title: "Outside the UK, the Netherlands leads",
-        body: "It brought in $285K, ahead of Ireland at $250K and Germany at $222K. The UK is the largest market by a wide margin.",
-      },
-    ],
-    dashboard:
-      "This page of the Power BI report ranks countries, products and customers. A slider sets how many to show, a switch flips between top and bottom, and hovering a bar opens a profile of that market.",
-    note: "The chart covers the nine customers visible in the dashboard capture.",
-    image: { src: "/image/customer-ranking.png", width: 1432, height: 823, alt: "Power BI ranking page with top customers, country ranking and a hover profile for the United Kingdom" },
   },
 ];
 

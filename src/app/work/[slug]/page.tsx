@@ -48,7 +48,7 @@ export default async function CasePage({ params }: Props) {
           <p className="note">{project.note}</p>
         </section>
         <section>
-          <h2>What the data shows</h2>
+          <h2>{project.findingsTitle}</h2>
           <div className="findings">
             {project.findings.map((f) => (
               <div key={f.title}><h3>{f.title}</h3><p>{f.body}</p></div>
@@ -57,10 +57,11 @@ export default async function CasePage({ params }: Props) {
         </section>
         <section>
           <div className="case-intro">
-            <h2>The original dashboard</h2>
+            <h2>{project.originalTitle}</h2>
             <p>{project.dashboard}</p>
           </div>
           <ZoomImage image={project.image} />
+          {project.slug.endsWith("-app") && <p className="note">Shown with sample data, not company records.</p>}
         </section>
       </main>
       <Link className="next-case" data-theme={next.slug} href={`/work/${next.slug}`}>

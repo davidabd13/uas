@@ -10,9 +10,14 @@ function Chapter({ project, index, progress }: { project: Project; index: number
   const reduced = useReducedMotion();
   const last = projects.length - 1;
   // Each card settles back slightly while the next one slides over it (CSS applies this only when cards stick).
-  const scale = useTransform(progress, [index / last, 1], [1, reduced ? 1 : 1 - (last - index) * 0.04]);
+  const scale = useTransform(progress, [index / last, 1], [1, reduced ? 1 : 1 - (last - index) * 0.03]);
+  const spotlight = (e: React.PointerEvent<HTMLElement>) => {
+    const box = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--x", `${e.clientX - box.left}px`);
+    e.currentTarget.style.setProperty("--y", `${e.clientY - box.top}px`);
+  };
   return (
-    <motion.article className="chapter" data-theme={project.slug} style={{ "--settle": scale } as MotionStyle}>
+    <motion.article className="chapter" data-theme={project.slug} style={{ "--settle": scale, "--i": index } as MotionStyle} onPointerMove={spotlight}>
       <div className="chapter-text">
         <p className="chapter-name">{project.name}</p>
         <h3><Link href={`/work/${project.slug}`}>{project.headline}</Link></h3>

@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Anybody, Instrument_Sans } from "next/font/google";
+import { Funnel_Display, Funnel_Sans } from "next/font/google";
 import "./globals.css";
 
-const display = Anybody({ subsets: ["latin"], axes: ["wdth"], variable: "--font-display" });
-const body = Instrument_Sans({ subsets: ["latin"], variable: "--font-body" });
+const display = Funnel_Display({ subsets: ["latin"], variable: "--font-display" });
+const body = Funnel_Sans({ subsets: ["latin"], variable: "--font-body" });
 
 const description =
-  "David Abadi is a data analyst in Jakarta who turns store and sales data into dashboards people can act on.";
+  "David Abadi is a data analyst in Jakarta who turns store and sales data into dashboards and apps people can act on.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://davidabadi.vercel.app"),
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: { title: "David Abadi, data analyst", description, type: "website" },
 };
 
-export const viewport: Viewport = { themeColor: "#1c2fd0" };
+export const viewport: Viewport = { themeColor: "#0e0c14" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

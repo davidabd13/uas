@@ -2,13 +2,16 @@
 
 Portfolio site, live at [davidabadi.vercel.app](https://davidabadi.vercel.app).
 
-Three case studies rebuilt from real dashboards as interactive charts:
+Four case studies, each with something to try:
 
-| Case study | Original tool |
+| Case study | Built with |
 | --- | --- |
+| Stock and reorder app | Streamlit, Supabase |
+| Field team KPI app | Streamlit, Supabase |
 | Milk facing share across 605 outlets | Power BI |
 | Loacker and Ritter Sport promo sell-out | Excel |
-| Customer ranking for an online retailer | Power BI |
+
+App screenshots use sample data, not company records.
 
 ## Run it
 

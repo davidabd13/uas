@@ -84,11 +84,12 @@ export function HeroDots() {
     const pointer = { x: -999, y: -999 };
     let w = 0, h = 0, frame = 0, visible = true, labelAlpha = 0;
     let target = layout(0, 1, 1);
+    let light: CanvasGradient;
 
     const draw = (time: number) => {
       const current = stageRef.current;
       ctx.clearRect(0, 0, w, h);
-      ctx.fillStyle = "#fff";
+      ctx.fillStyle = light;
       const radius = w < 600 ? 2 : 3;
       let moving = current === 0;
       ctx.beginPath();
@@ -127,6 +128,7 @@ export function HeroDots() {
         ctx.globalAlpha = labelAlpha;
         ctx.font = `500 13px ${font}`;
         ctx.textAlign = w / brands.length > 78 ? "center" : "left";
+        ctx.fillStyle = "#f4f1fa";
         target.labels.forEach((l) => ctx.fillText(l.text, l.x, l.y));
         ctx.globalAlpha = 1;
       }
@@ -144,6 +146,8 @@ export function HeroDots() {
       canvas.width = w * dpr;
       canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      light = ctx.createLinearGradient(0, 0, w, 0);
+      ["#ffb199", "#ff8fb8", "#b7a1ff", "#8fd3ff"].forEach((c, i) => light.addColorStop(i / 3, c));
       target = layout(stageRef.current, w, h);
       if (first) dots.forEach((d, i) => Object.assign(d, target.points[i]));
       wake();
