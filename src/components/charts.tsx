@@ -50,7 +50,7 @@ function FacingChart() {
   return (
     <div className="chart" ref={ref}>
       <div className="chart-head">
-        <h3>Facings by brand, 2025</h3>
+        <h3>Facings by brand</h3>
         <Toggle label="Month" options={MONTHS} value={month} onChange={setMonth} />
       </div>
       <ul className="bars" onPointerLeave={() => setActive(null)}>
@@ -58,7 +58,7 @@ function FacingChart() {
           <motion.li key={r.brand} layout="position" transition={spring} onPointerEnter={() => setActive(r.brand)} data-dim={!!active && active !== r.brand}>
             <span className="bar-label">{r.brand}</span>
             <span className="track">
-              <motion.span className="bar light" initial={{ width: 0 }} animate={{ width: shown ? `${(r.values[month] / 19) * 100}%` : 0 }} transition={spring} />
+              <motion.span className="bar light" initial={{ width: 0 }} animate={{ width: shown ? `${(r.values[month] / 20) * 100}%` : 0 }} transition={spring} />
             </span>
             <span className="bar-value">{r.values[month]}</span>
           </motion.li>

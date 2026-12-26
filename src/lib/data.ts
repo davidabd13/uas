@@ -1,19 +1,19 @@
 // Facing and store figures are transcribed from the original dashboards in /public/image.
 // Percentages used in copy are derived below, never typed by hand.
 
-export const OUTLETS = 605;
+export const OUTLETS = 2355;
 export const MONTHS = ["Sep", "Oct", "Nov"] as const;
 
+// The milk brands with a figure for all three months.
 export const facing = [
-  { brand: "Ultra Milk", values: [13, 12, 12] },
-  { brand: "Bear Brand", values: [18, 19, 19] },
-  { brand: "Binggrae", values: [4, 1, 1] },
-  { brand: "Cimory", values: [17, 12, 13] },
-  { brand: "Collagena", values: [7, 6, 7] },
-  { brand: "Dancow", values: [6, 4, 5] },
-  { brand: "Diamond", values: [7, 6, 6] },
-  { brand: "Frisian Flag", values: [7, 6, 6] },
-  { brand: "Grandairy", values: [4, 2, 2] },
+  { brand: "Ultra Milk", values: [12, 6, 6] },
+  { brand: "Ultra Mimi", values: [16, 6, 6] },
+  { brand: "Bear Brand", values: [20, 16, 16] },
+  { brand: "Binggrae", values: [3, 4, 5] },
+  { brand: "Cimory", values: [18, 18, 16] },
+  { brand: "Collagena", values: [7, 10, 10] },
+  { brand: "Dancow", values: [6, 7, 6] },
+  { brand: "Diamond", values: [7, 7, 7] },
 ];
 
 export const stores = [
@@ -37,7 +37,7 @@ export const millions = (n: number) => `Rp${(n / 1e6).toFixed(1)}M`;
 const bintaro = stores[1];
 const ritterTotal = sum(stores.map((s) => s.ritter));
 const loackerTotal = sum(stores.map((s) => s.loacker));
-const cimory = facing[3].values;
+const facings = (brand: string) => facing.find((f) => f.brand === brand)!.values;
 const otherRitter = ritterTotal - bintaro.ritter;
 const otherSales = ritterTotal + loackerTotal - bintaro.ritter - bintaro.loacker;
 
@@ -143,31 +143,31 @@ export const projects: Project[] = [
   {
     slug: "facing-share",
     name: "Milk facing share",
-    headline: "Only Bear Brand gained shelf space",
-    summary: `A facing is one product front on a shelf. I tracked them across ${OUTLETS} outlets for three months to show which milk brands were being seen, and which were being squeezed out.`,
+    headline: "Cimory drew level with Bear Brand on the shelf",
+    summary: `A facing is one product front on a shelf. I tracked them across ${OUTLETS.toLocaleString("en-US")} outlets for three months to show which milk brands were being seen, and which were losing room.`,
     tools: ["Power BI", "SQL", "Python", "Looker Data Studio"],
-    scope: `${OUTLETS} outlets, September to November 2025`,
+    scope: `${OUTLETS.toLocaleString("en-US")} outlets, September to November`,
     question: "Which milk brands are winning the shelf, and who is losing it?",
     findingsTitle: "What the data shows",
     findings: [
       {
-        title: "Bear Brand leads and still grew",
-        body: `It went from ${facing[1].values[0]} facings to ${facing[1].values[2]}. It is the only one of these nine brands to finish November higher than it started.`,
+        title: "The lead disappeared",
+        body: `Bear Brand went from ${facings("Bear Brand")[0]} facings to ${facings("Bear Brand")[2]}. Cimory slipped only from ${facings("Cimory")[0]} to ${facings("Cimory")[2]}, so the two ended November level.`,
       },
       {
-        title: `Cimory lost ${pct(cimory[0] - cimory[2], cimory[0])} of its facings`,
-        body: `It started one facing behind the leader, dropped from ${cimory[0]} to ${cimory[1]} in October, and recovered only one by November.`,
+        title: "Two smaller brands gained room",
+        body: `Collagena rose from ${facings("Collagena")[0]} facings to ${facings("Collagena")[2]}, and Binggrae from ${facings("Binggrae")[0]} to ${facings("Binggrae")[2]}. They are the only two of these eight to finish higher than they started.`,
       },
       {
-        title: "Small brands had the least room to lose",
-        body: "Binggrae fell from 4 facings to 1 and Grandairy from 4 to 2. At that size, one lost slot is a visible gap on the shelf.",
+        title: "Most of the change came in October",
+        body: "The biggest drops all happened between September and October. From October to November, no brand moved by more than two facings.",
       },
     ],
     originalTitle: "The original dashboard",
     dashboard:
-      "The Power BI report pairs a snapshot of facing share with its movement by month. Eight slicers, from channel and area down to a single outlet, let a team trace a change to the shelf where it happened.",
-    note: "The chart covers the nine brands visible in the dashboard capture. The full report lists more.",
-    image: { src: "/image/facing-share.png", width: 1584, height: 738, alt: "Power BI dashboard with facing share by brand, monthly facing movement, and filters for month, channel, account and area" },
+      "The Power BI report pairs a snapshot of facing share with its movement by month. Nine filters, from channel and area down to a single outlet, let a team trace a change to the shelf where it happened.",
+    note: "The chart covers the eight milk brands in the dashboard capture that have figures for all three months.",
+    image: { src: "/image/facing-share.webp", width: 1549, height: 819, alt: "Power BI dashboard with facing share by brand, monthly facing movement, and filters for month, channel, account and area" },
   },
   {
     slug: "sell-out",
@@ -207,8 +207,8 @@ export const links = {
 };
 
 /**
- * Power BI reports shown as a guided tour on the home page. Add another entry
- * (for example OOS or price monitoring) and tabs appear automatically.
+ * Power BI reports shown as a guided tour on the home page.
+ * Logos, store names and account names are covered in the image files themselves.
  * `area` is [left, top, width, height] in percent of the image.
  */
 export type Report = {
@@ -219,14 +219,56 @@ export type Report = {
 
 export const reports: Report[] = [
   {
+    name: "Out of stock",
+    image: { src: "/image/report-oos.webp", width: 1587, height: 813, alt: "Power BI out-of-stock report by channel, product, store and reason" },
+    steps: [
+      { title: "The whole report", body: "One week of store visits on one page: which products are missing, where, and why.", area: [0, 0, 100, 100] },
+      { title: "Start with the size", body: "4,800 stores took part. The cards show how many products and stores had a gap that week.", area: [39.8, 11.1, 59.9, 11.6] },
+      { title: "Find where it happens", body: "The same rate split by channel, account and distributor, highest first.", area: [31.6, 22.4, 67.9, 24.6] },
+      { title: "Find which products", body: "Products ranked by the share of listed stores where they were missing.", area: [11.7, 47.1, 43.0, 25.8] },
+      { title: "Ask why", body: "Each gap has a logged reason. The largest totals here are deliveries that had not arrived yet.", area: [75.7, 73.3, 23.8, 26.0] },
+    ],
+  },
+  {
+    name: "Price monitoring",
+    image: { src: "/image/report-price.webp", width: 1389, height: 810, alt: "Power BI price monitoring report with lowest and highest shelf prices and monthly price movement" },
+    steps: [
+      { title: "The whole report", body: "Shelf prices from 1,590 outlets, with own and competing products side by side.", area: [0, 0, 100, 100] },
+      { title: "Compare low and high", body: "The lowest and highest shelf price of each product. One low-fat milk ranges from Rp21,750 to Rp37,700.", area: [13.0, 18.6, 86.3, 29.3] },
+      { title: "Trace it to a store", body: "The table names the store behind each lowest and highest price. Names are covered here.", area: [13.0, 48.0, 86.3, 23.6] },
+      { title: "Follow the trend", body: "Prices for September, October and November show whether a product is creeping up.", area: [13.0, 72.1, 86.3, 26.5] },
+      { title: "Narrow it down", body: "Ten filters, from own or competitor products down to one brand in one outlet.", area: [0.4, 9.5, 12.2, 84.0] },
+    ],
+  },
+  {
     name: "Facing share",
     image: projects.find((p) => p.slug === "facing-share")!.image,
     steps: [
-      { title: "The whole report", body: "One page answers two questions: who owns the shelf today, and who is gaining or losing it.", area: [0, 0, 100, 100] },
-      { title: "Narrow it down", body: "Eight filters go from month and channel down to a single outlet or display type. Every chart follows.", area: [0, 11, 12.2, 82] },
-      { title: "See who owns the shelf", body: "Each brand's share of facings, with low fat and regular milk kept apart.", area: [12.2, 11, 43, 48.5] },
-      { title: "See who is moving", body: "Three months side by side. Cimory's drop from 17 to 12 stands out straight away.", area: [56, 11, 43.8, 48.5] },
-      { title: "Check the numbers", body: "The tables below carry the exact figures, ready for a meeting or a follow-up.", area: [12.2, 60.5, 87.5, 38] },
+      { title: "The whole report", body: "Who owns the shelf today, and who is gaining or losing it, across 2,355 outlets.", area: [0, 0, 100, 100] },
+      { title: "See who owns the shelf", body: "Each brand's share of facings, split into sterilised, regular and low-fat milk.", area: [12.0, 23.1, 42.5, 41.9] },
+      { title: "See who is moving", body: "Three months side by side. Bear Brand and Cimory end November level at 16 facings.", area: [55.5, 23.1, 43.3, 41.9] },
+      { title: "Check the numbers", body: "The tables carry the exact figures, ready for a meeting or a follow-up.", area: [12.0, 66.1, 87.0, 32.8] },
+      { title: "Narrow it down", body: "Nine filters, and every chart on the page follows.", area: [0.5, 12.8, 11.4, 80.3] },
+    ],
+  },
+  {
+    name: "Near expiry",
+    image: { src: "/image/report-expiry.webp", width: 1532, height: 811, alt: "Power BI near-expiry report by remaining shelf life, account, store and product" },
+    steps: [
+      { title: "The whole report", body: "Products close to their expiry date, found early enough to do something about it.", area: [0, 0, 100, 100] },
+      { title: "See how much is urgent", body: "23.4% of the records have less than three months left.", area: [12.6, 23.3, 46.9, 40.0] },
+      { title: "See who holds it", body: "Accounts ranked by the number of records, with the urgent part in orange.", area: [59.9, 23.3, 39.6, 40.1] },
+      { title: "Act on it first", body: "Stock sorted by days left, with quantity and date, so the team knows where to go first.", area: [12.6, 63.5, 46.9, 35.6] },
+    ],
+  },
+  {
+    name: "Effective call",
+    image: { src: "/image/report-calls.webp", width: 1175, height: 660, alt: "Power BI effective call report comparing target and actual store visits by region" },
+    steps: [
+      { title: "The whole report", body: "Did the field team make the store visits they planned? One month, by region.", area: [0, 0, 100, 100] },
+      { title: "Compare plan and actual", body: "Merchandisers made 10,434 of 10,542 planned calls, or 99.0%.", area: [10.4, 17.4, 44.0, 40.3] },
+      { title: "Explain the gap", body: "All 108 missed calls have a reason: 69 for leave and 39 for sickness.", area: [55.2, 17.4, 43.9, 40.2] },
+      { title: "Repeat for promoters", body: "The same view for promoters: 1,009 of 1,021 planned calls, or 98.8%.", area: [10.4, 59.1, 88.8, 40.2] },
     ],
   },
 ];

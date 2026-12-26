@@ -3,9 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 import { facing, OUTLETS, sum } from "@/lib/data";
 
+/** 471 dots: enough to look like a crowd, light enough for a phone. */
+const PER_DOT = 5;
+const DOTS = OUTLETS / PER_DOT;
+const COUNT = OUTLETS.toLocaleString("en-US");
+
 const STAGES = [
-  { label: "Raw", caption: `${OUTLETS} outlets. One dot each, no order yet.` },
-  { label: "Counted", caption: `The same ${OUTLETS} outlets, lined up so nothing gets missed.` },
+  { label: "Raw", caption: `${COUNT} outlets, five to a dot. No order yet.` },
+  { label: "Counted", caption: `The same ${COUNT} outlets, lined up so nothing gets missed.` },
   { label: "Explained", caption: "The dots regrouped by brand, in proportion to milk facings in November." },
 ];
 
@@ -18,8 +23,8 @@ const brands = [...facing].sort((a, b) => b.values[2] - a.values[2]);
 const total = sum(brands.map((b) => b.values[2]));
 
 /** Dots per brand; the last brand absorbs rounding so the total stays exact. */
-const counts = brands.map((b) => Math.round((b.values[2] / total) * OUTLETS));
-counts[counts.length - 1] += OUTLETS - sum(counts);
+const counts = brands.map((b) => Math.round((b.values[2] / total) * DOTS));
+counts[counts.length - 1] += DOTS - sum(counts);
 
 // Deterministic scatter, so a resize does not reshuffle the picture.
 const rand = (n: number) => {
@@ -31,12 +36,12 @@ function layout(stage: number, w: number, h: number) {
   const points: Point[] = [];
   const labels: { x: number; y: number; text: string }[] = [];
   if (stage === 0) {
-    for (let i = 0; i < OUTLETS; i++)
+    for (let i = 0; i < DOTS; i++)
       points.push({ x: 12 + rand(i + 1) * (w - 24), y: 12 + rand(i + 1000) * (h - 24) });
   } else if (stage === 1) {
-    const cols = Math.ceil(Math.sqrt((OUTLETS * w) / h));
-    const rows = Math.ceil(OUTLETS / cols);
-    for (let i = 0; i < OUTLETS; i++)
+    const cols = Math.ceil(Math.sqrt((DOTS * w) / h));
+    const rows = Math.ceil(DOTS / cols);
+    for (let i = 0; i < DOTS; i++)
       points.push({
         x: (((i % cols) + 0.5) / cols) * w,
         y: ((Math.floor(i / cols) + 0.5) / rows) * h,
@@ -94,7 +99,7 @@ export function HeroDots() {
     const ctx = canvas.getContext("2d")!;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const font = getComputedStyle(document.body).fontFamily;
-    const dots = Array.from({ length: OUTLETS }, () => ({ x: 0, y: 0, vx: 0, vy: 0 }));
+    const dots = Array.from({ length: DOTS }, () => ({ x: 0, y: 0, vx: 0, vy: 0 }));
     const pointer = { x: -999, y: -999 };
     let w = 0, h = 0, frame = 0, visible = true, labelAlpha = 0;
     let target = layout(0, 1, 1);

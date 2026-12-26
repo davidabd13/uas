@@ -8,7 +8,7 @@ Four case studies, each with something to try:
 | --- | --- |
 | Stock and reorder app | Streamlit, Supabase |
 | Field team KPI app | Streamlit, Supabase |
-| Milk facing share across 605 outlets | Power BI |
+| Milk facing share across 2,355 outlets | Power BI |
 | Loacker and Ritter Sport promo sell-out | Excel |
 
 App screenshots use sample data, not company records.
