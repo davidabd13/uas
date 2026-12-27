@@ -274,8 +274,8 @@ export const reports: Report[] = [
   },
 ];
 
-/** Earliest role first. `period` is left out until the dates are confirmed. */
-export type Role = { title: string; company: string; period?: string; summary: string; channels: string[] };
+/** Earliest role first. */
+export type Role = { title: string; company: string; period: string; summary: string; channels: string[] };
 
 export const roles: Role[] = [
   {
@@ -302,19 +302,21 @@ export const roles: Role[] = [
   {
     title: "Data Analyst in Charge",
     company: "Ultrajaya Milk Industry",
-    period: "From Jan 2025",
+    period: "Jan 2025 to Apr 2026",
     summary: "Collected and cleaned field data, built the KPI dashboards, and turned trends into recommendations for management.",
     channels: ["Data"],
   },
   {
     title: "Project Manager",
     company: "iNova Pharmaceuticals",
+    period: "Apr to Aug 2026",
     summary: "Ran the project across three sales channels.",
     channels: ["General trade", "Modern trade", "Pharmacy"],
   },
   {
     title: "Business Manager",
     company: "Blesscom",
+    period: "Aug 2026 to now",
     summary: "Agency lead for the Ultrajaya project.",
     channels: ["Modern trade"],
   },

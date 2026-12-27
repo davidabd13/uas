@@ -12,7 +12,7 @@ function Role({ role }: { role: RoleData }) {
       <div>
         <h3>{role.title}</h3>
         <p className="career-company">{role.company}</p>
-        {role.period && <p>{role.period}</p>}
+        <p>{role.period}</p>
       </div>
       <p>{role.summary}</p>
       <ul aria-label="Channels">
