@@ -330,6 +330,6 @@ export const roles: Role[] = [
 
 export const background = [
   { label: "Events", text: "About seven years as an event team leader" },
-  { label: "Education", text: "Bachelor's in Data Science, Universitas Cakrawala, 2024. GPA 3.69 of 4.00" },
+  { label: "Education", text: "Bachelor's in Data Science, Universitas Cakrawala, 2024. GPA 3.73 of 4.00" },
   { label: "Languages", text: "Indonesian (fluent), English (intermediate)" },
 ];
