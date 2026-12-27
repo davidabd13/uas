@@ -84,12 +84,20 @@ body:has(.hero) .nav-name { visibility: hidden; }
 .career ol > li:last-child { border-bottom: 0; }
 .career ol > li[data-lit="true"] { color: var(--text); }
 .career h3 { font-size: clamp(1.75rem, 3vw, 2.75rem); }
-.career ol > li > p { max-width: 34rem; }
+.career ol > li p { max-width: 34rem; }
+.team strong { font-family: var(--font-display), sans-serif; font-size: 2rem; font-weight: 500; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.team svg { display: block; width: min(100%, 240px); margin-top: .5rem; }
+.team circle { fill: var(--line); transition: fill .5s; }
+.career [data-lit="true"] .team circle { fill: var(--dot); }
+.career ol > li { --dot: var(--peach); }
+.career ol > li:nth-child(n + 3) { --dot: var(--pink); }
+.career ol > li:nth-child(n + 5) { --dot: var(--lilac); }
+.career ol > li:nth-child(n + 6) { --dot: var(--ice); }
 .career-company { margin-top: .6rem; font-size: 1.25rem; font-weight: 600; }
-.career li ul { display: flex; flex-wrap: wrap; gap: .4rem; align-content: flex-start; }
+.career li ul { margin-top: .9rem; display: flex; flex-wrap: wrap; gap: .4rem; align-content: flex-start; }
 .career li li { padding: .3rem .85rem; border-radius: 999px; border: 1px solid var(--line); font-size: .9375rem; transition: background .6s, color .6s; }
 .career [data-lit="true"] li { background: var(--raised); }
-@media (min-width: 900px) { .career ol > li { grid-template-columns: 1.2fr 1.3fr .7fr; gap: 1rem 3rem; align-items: center; } .career li ul { justify-content: flex-end; } }
+@media (min-width: 900px) { .career ol > li { grid-template-columns: 1.1fr 1.3fr 240px; gap: 1rem 3rem; align-items: center; } }
 .background { display: grid; gap: 1.5rem 3rem; margin-top: clamp(2rem, 4vw, 3.5rem); }
 .background dt { color: var(--muted); }
 .background dd { margin-top: .2rem; font-size: 1.125rem; }

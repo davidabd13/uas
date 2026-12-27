@@ -4,6 +4,23 @@ import { useRef } from "react";
 import { motion, useInView, useReducedMotion, useScroll, useSpring } from "motion/react";
 import { background, roles, type Role as RoleData } from "@/lib/data";
 
+const COLUMNS = 20;
+
+/** One dot per person, so team sizes can be compared at a glance. */
+function Team({ size }: { size: number }) {
+  const rows = Math.ceil(size / COLUMNS);
+  return (
+    <div className="team">
+      <p><strong>{size}</strong> people</p>
+      <svg aria-hidden viewBox={`0 0 ${COLUMNS * 10} ${rows * 10}`}>
+        {Array.from({ length: size }, (_, i) => (
+          <circle key={i} cx={(i % COLUMNS) * 10 + 5} cy={Math.floor(i / COLUMNS) * 10 + 5} r="3" style={{ transitionDelay: `${i * 5}ms` }} />
+        ))}
+      </svg>
+    </div>
+  );
+}
+
 function Role({ role }: { role: RoleData }) {
   const ref = useRef<HTMLLIElement>(null);
   const lit = useInView(ref, { margin: "0px 0px -38% 0px" });
@@ -14,10 +31,13 @@ function Role({ role }: { role: RoleData }) {
         <p className="career-company">{role.company}</p>
         <p>{role.period}</p>
       </div>
-      <p>{role.summary}</p>
-      <ul aria-label="Channels">
-        {role.channels.map((c) => <li key={c}>{c}</li>)}
-      </ul>
+      <div>
+        <p>{role.summary}</p>
+        <ul aria-label="Channels">
+          {role.channels.map((c) => <li key={c}>{c}</li>)}
+        </ul>
+      </div>
+      <Team size={role.team} />
     </li>
   );
 }

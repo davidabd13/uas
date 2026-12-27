@@ -275,12 +275,13 @@ export const reports: Report[] = [
 ];
 
 /** Earliest role first. */
-export type Role = { title: string; company: string; period: string; summary: string; channels: string[] };
+export type Role = { title: string; company: string; period: string; /** People on the team. */ team: number; summary: string; channels: string[] };
 
 export const roles: Role[] = [
   {
     title: "Event Lead, Jakarta Fair",
     company: "Joenoes Ikamulya",
+    team: 38,
     period: "Jun to Jul 2023",
     summary: "Scheduled promoters, MCs and helpers, checked daily sales against card payments, and restocked at every shift change.",
     channels: ["Events"],
@@ -288,6 +289,7 @@ export const roles: Role[] = [
   {
     title: "Area Coordinator",
     company: "Sinde Budi Sentosa",
+    team: 42,
     period: "Jul 2023 to Apr 2024",
     summary: "National field marketing. Mapped areas to place the sales team, worked with distributors on stock, and managed the promo budget.",
     channels: ["General trade"],
@@ -295,6 +297,7 @@ export const roles: Role[] = [
   {
     title: "Area Coordinator",
     company: "Sinar Sosro Gunung Slamat",
+    team: 159,
     period: "Apr to Dec 2024",
     summary: "National field marketing. Set up the reports for stock gaps, prices and shelf share, visited stores to check them, and budgeted field staff with the client.",
     channels: ["Modern trade", "Events"],
@@ -302,6 +305,7 @@ export const roles: Role[] = [
   {
     title: "Data Analyst in Charge",
     company: "Ultrajaya Milk Industry",
+    team: 124,
     period: "Jan 2025 to Apr 2026",
     summary: "Collected and cleaned field data, built the KPI dashboards, and turned trends into recommendations for management.",
     channels: ["Data"],
@@ -309,15 +313,17 @@ export const roles: Role[] = [
   {
     title: "Project Manager",
     company: "iNova Pharmaceuticals",
+    team: 62,
     period: "Apr to Aug 2026",
-    summary: "Ran the project across three sales channels.",
+    summary: "Ran the project across three sales channels with 58 promoters and merchandisers, two data admins, and two admins for finance and field support.",
     channels: ["General trade", "Modern trade", "Pharmacy"],
   },
   {
     title: "Business Manager",
     company: "Blesscom",
+    team: 157,
     period: "Aug 2026 to now",
-    summary: "Agency lead for the Ultrajaya project.",
+    summary: "Agency lead for the Ultrajaya project: 152 promoters and merchandisers, three team leaders, a data analyst and an admin.",
     channels: ["Modern trade"],
   },
 ];
