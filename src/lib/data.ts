@@ -313,9 +313,9 @@ export const roles: Role[] = [
   {
     title: "Project Manager",
     company: "iNova Pharmaceuticals",
-    team: 62,
+    team: 67,
     period: "Apr to Aug 2026",
-    summary: "Ran the project across three sales channels with 58 promoters and merchandisers, two data admins, and two admins for finance and field support.",
+    summary: "Ran the project across three sales channels with five sales supervisors, 58 promoters and merchandisers, two data admins, and two admins for finance and field support.",
     channels: ["General trade", "Modern trade", "Pharmacy"],
   },
   {
