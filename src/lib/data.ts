@@ -274,11 +274,54 @@ export const reports: Report[] = [
   },
 ];
 
-/** Earliest role first. Add a `period` or a result here once confirmed. */
-export const roles: { title: string; company: string; detail: string; channels: string[] }[] = [
-  { title: "Area Coordinator", company: "Sinde", detail: "National project", channels: ["General trade"] },
-  { title: "Area Coordinator", company: "Sosro", detail: "National", channels: ["Modern trade"] },
-  { title: "Data Analyst in Charge", company: "Ultrajaya", detail: "Reporting and analysis", channels: ["Data"] },
-  { title: "Project Manager", company: "iNova Pharmaceuticals", detail: "Three sales channels", channels: ["General trade", "Modern trade", "Pharmacy"] },
-  { title: "Business Manager", company: "Blesscom", detail: "Agency lead for the Ultrajaya project", channels: ["Modern trade"] },
+/** Earliest role first. `period` is left out until the dates are confirmed. */
+export type Role = { title: string; company: string; period?: string; summary: string; channels: string[] };
+
+export const roles: Role[] = [
+  {
+    title: "Event Lead, Jakarta Fair",
+    company: "Joenoes Ikamulya",
+    period: "Jun to Jul 2023",
+    summary: "Scheduled promoters, MCs and helpers, checked daily sales against card payments, and restocked at every shift change.",
+    channels: ["Events"],
+  },
+  {
+    title: "Area Coordinator",
+    company: "Sinde Budi Sentosa",
+    period: "Jul 2023 to Apr 2024",
+    summary: "National field marketing. Mapped areas to place the sales team, worked with distributors on stock, and managed the promo budget.",
+    channels: ["General trade"],
+  },
+  {
+    title: "Area Coordinator",
+    company: "Sinar Sosro Gunung Slamat",
+    period: "Apr to Dec 2024",
+    summary: "National field marketing. Set up the reports for stock gaps, prices and shelf share, visited stores to check them, and budgeted field staff with the client.",
+    channels: ["Modern trade", "Events"],
+  },
+  {
+    title: "Data Analyst in Charge",
+    company: "Ultrajaya Milk Industry",
+    period: "From Jan 2025",
+    summary: "Collected and cleaned field data, built the KPI dashboards, and turned trends into recommendations for management.",
+    channels: ["Data"],
+  },
+  {
+    title: "Project Manager",
+    company: "iNova Pharmaceuticals",
+    summary: "Ran the project across three sales channels.",
+    channels: ["General trade", "Modern trade", "Pharmacy"],
+  },
+  {
+    title: "Business Manager",
+    company: "Blesscom",
+    summary: "Agency lead for the Ultrajaya project.",
+    channels: ["Modern trade"],
+  },
+];
+
+export const background = [
+  { label: "Events", text: "About seven years as an event team leader" },
+  { label: "Education", text: "Bachelor's in Data Science, Universitas Cakrawala, 2024. GPA 3.69 of 4.00" },
+  { label: "Languages", text: "Indonesian (fluent), English (intermediate)" },
 ];

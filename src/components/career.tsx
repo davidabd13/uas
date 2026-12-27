@@ -2,18 +2,19 @@
 
 import { useRef } from "react";
 import { motion, useInView, useReducedMotion, useScroll, useSpring } from "motion/react";
-import { roles } from "@/lib/data";
+import { background, roles, type Role as RoleData } from "@/lib/data";
 
-function Role({ role }: { role: (typeof roles)[number] }) {
+function Role({ role }: { role: RoleData }) {
   const ref = useRef<HTMLLIElement>(null);
   const lit = useInView(ref, { margin: "0px 0px -38% 0px" });
   return (
     <li ref={ref} data-lit={lit}>
-      <h3>{role.title}</h3>
       <div>
+        <h3>{role.title}</h3>
         <p className="career-company">{role.company}</p>
-        <p>{role.detail}</p>
+        {role.period && <p>{role.period}</p>}
       </div>
+      <p>{role.summary}</p>
       <ul aria-label="Channels">
         {role.channels.map((c) => <li key={c}>{c}</li>)}
       </ul>
@@ -34,6 +35,11 @@ export function Career() {
         <motion.span aria-hidden style={{ scaleY: reduced ? 1 : smooth }} />
         <ol>{roles.map((r) => <Role key={r.company} role={r} />)}</ol>
       </div>
+      <dl className="background">
+        {background.map((b) => (
+          <div key={b.label}><dt>{b.label}</dt><dd>{b.text}</dd></div>
+        ))}
+      </dl>
     </section>
   );
 }
